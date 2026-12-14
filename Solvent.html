@@ -3,15 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#2563eb">
-<meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="Solvent">
-<meta name="apple-mobile-web-app-status-bar-style" content="default">
-<link rel="manifest" href="manifest.webmanifest">
-<link rel="apple-touch-icon" href="icon-192.png">
-<link rel="icon" href="icon-192.png">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; worker-src 'self'; manifest-src 'self'; style-src 'unsafe-inline'; img-src 'self' data:; connect-src 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; connect-src 'none'; form-action 'none'">
 <title>Solvent · Mon budget</title>
 <style>
   :root{
@@ -229,7 +221,6 @@
   <p><b>Faites des sauvegardes.</b> Si vous videz l'historique / les données de navigation, ou si vous changez d'ordinateur ou de navigateur, les données ne suivent pas. Cliquez régulièrement sur <b>Sauvegarder</b> : un fichier <code>.json</code> est téléchargé. Rangez-le (clé USB, dossier perso). Pour le recharger : <b>Restaurer</b>.</p>
   <p><b>Toujours le même navigateur.</b> Ouvrez Solvent toujours avec le même navigateur (Chrome, Edge, Firefox…), sinon vous verrez un budget vide.</p>
   <p><b>Chaque mois.</b> Cochez « Chaque mois » pour le loyer, le salaire, les abonnements… Au début d'un nouveau mois, un bouton propose de les recopier en un clic.</p>
-  <p><b>Sur téléphone.</b> Ouvrez le lien de Solvent une fois, puis ajoutez-le à l'écran d'accueil (iPhone : bouton Partager puis « Sur l'écran d'accueil » ; Android : menu ⋮ puis « Installer l'application »). Ensuite il s'ouvre comme une appli, même sans réseau. Lancez-le toujours depuis cette icône. La sauvegarde ouvre le menu de partage : choisissez « Enregistrer dans Fichiers » ou Drive.</p>
   <p><b>Partager.</b> Pour donner Solvent à un proche, envoyez-lui le fichier <code>Solvent.html</code> lui-même, jamais vos sauvegardes : elles contiennent vos données.</p>
   <div style="display:flex;justify-content:flex-end;margin-top:18px"><button class="primary" id="helpClose">Compris</button></div>
 </dialog>
@@ -472,13 +463,7 @@ $("#txForm").addEventListener("submit",e=>{
   }
   firstRun = false;
   const [y,m] = date.split("-").map(Number); cur = {y, m:m-1};
-  save(); resetForm(); render();
-// Demande au navigateur de ne pas effacer les données automatiquement
-try{ navigator.storage && navigator.storage.persist && navigator.storage.persist(); }catch(e){}
-// Mode hors ligne quand l'appli est servie depuis une adresse web (pas en fichier local)
-if("serviceWorker" in navigator && (location.protocol==="https:" || location.hostname==="localhost")){
-  navigator.serviceWorker.register("sw.js").catch(()=>{});
-} if(isMobile()) closeSheet(); else $("#fLabel").focus();
+  save(); resetForm(); render(); if(isMobile()) closeSheet(); else $("#fLabel").focus();
 });
 $("#fCancel").addEventListener("click",()=>{ resetForm(); closeSheet(); });
 $("#fab").addEventListener("click",()=>{ resetForm(); openSheet(); });
@@ -565,13 +550,7 @@ $("#fileIn").addEventListener("change",async e=>{
     const when = d.exportedAt ? new Date(d.exportedAt).toLocaleDateString("fr-FR") : "date inconnue";
     if(!confirm(`Restaurer cette sauvegarde (${d.tx.length} opérations, du ${when}) ?\n\nLes données actuelles de ce navigateur seront remplacées.`)) return;
     delete d.app; delete d.exportedAt;
-    data = d; firstRun=false; save(); resetForm(); render();
-// Demande au navigateur de ne pas effacer les données automatiquement
-try{ navigator.storage && navigator.storage.persist && navigator.storage.persist(); }catch(e){}
-// Mode hors ligne quand l'appli est servie depuis une adresse web (pas en fichier local)
-if("serviceWorker" in navigator && (location.protocol==="https:" || location.hostname==="localhost")){
-  navigator.serviceWorker.register("sw.js").catch(()=>{});
-} toast("Sauvegarde restaurée");
+    data = d; firstRun=false; save(); resetForm(); render(); toast("Sauvegarde restaurée");
   }catch(err){ alert("Ce fichier n'est pas une sauvegarde Solvent valide."); }
 });
 
@@ -640,13 +619,7 @@ $("#helpClose").onclick = ()=>$("#dlgHelp").close();
 $("#btnWipe").onclick = ()=>{
   if(!confirm("Effacer TOUTES les données de Solvent dans ce navigateur ?\nPensez à faire une sauvegarde avant.")) return;
   if(!confirm("Dernière confirmation : tout effacer définitivement ?")) return;
-  data = freshData(); save(); $("#dlgMore").close(); resetForm(); render();
-// Demande au navigateur de ne pas effacer les données automatiquement
-try{ navigator.storage && navigator.storage.persist && navigator.storage.persist(); }catch(e){}
-// Mode hors ligne quand l'appli est servie depuis une adresse web (pas en fichier local)
-if("serviceWorker" in navigator && (location.protocol==="https:" || location.hostname==="localhost")){
-  navigator.serviceWorker.register("sw.js").catch(()=>{});
-} toast("Toutes les données ont été effacées");
+  data = freshData(); save(); $("#dlgMore").close(); resetForm(); render(); toast("Toutes les données ont été effacées");
 };
 
 // ---------- divers ----------
@@ -654,12 +627,7 @@ let tt; function toast(msg){ const t=$("#toast"); t.textContent=msg; t.classList
 window.addEventListener("storage",e=>{ if(e.key===KEY){ const d=load(); if(d){ data=d; render(); } } });
 
 resetForm(); render();
-// Demande au navigateur de ne pas effacer les données automatiquement
 try{ navigator.storage && navigator.storage.persist && navigator.storage.persist(); }catch(e){}
-// Mode hors ligne quand l'appli est servie depuis une adresse web (pas en fichier local)
-if("serviceWorker" in navigator && (location.protocol==="https:" || location.hostname==="localhost")){
-  navigator.serviceWorker.register("sw.js").catch(()=>{});
-}
 try{ if(!localStorage.getItem(KEY)) save(); }catch(e){ storageOk=false; render(); }
 })();
 </script>
