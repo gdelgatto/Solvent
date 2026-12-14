@@ -1,0 +1,35 @@
+SOLVENT - Mon budget, sur mon ordinateur
+========================================
+
+1. Ouvrir
+   SUR TÉLÉPHONE : ouvrez le lien de Solvent, puis ajoutez-le à l'écran d'accueil
+     - iPhone (Safari) : bouton Partager, puis "Sur l'écran d'accueil"
+     - Android (Chrome) : menu ⋮, puis "Installer l'application"
+   Ensuite, lancez-le toujours depuis l'icône : il marche même sans réseau,
+   et vos chiffres restent dans le téléphone (rien n'est envoyé).
+
+   SUR ORDINATEUR :
+   Double-cliquez sur Solvent.html. Il s'ouvre dans votre navigateur (Chrome, Edge ou Firefox).
+   Rien à installer, aucun compte, aucune connexion internet : vos chiffres restent sur cet ordinateur.
+   Astuce : ajoutez la page à vos favoris pour la retrouver facilement.
+
+2. Utiliser
+   - Ajoutez vos entrées (salaire, aides...) et vos dépenses (loyer, courses...).
+   - Cochez "Chaque mois" pour ce qui revient tous les mois : au mois suivant,
+     un bouton vous propose de les recopier en un clic.
+   - Les flèches en haut changent de mois. "Catégories" permet de renommer,
+     ajouter des catégories et fixer un budget par mois.
+
+3. IMPORTANT : sauvegarder
+   Vos données sont gardées par le navigateur. Si vous effacez l'historique /
+   les données de navigation, ou changez d'ordinateur, elles ne suivent pas.
+   -> Cliquez régulièrement sur "Sauvegarder" et rangez le fichier .json
+      (clé USB, dossier Documents...). "Restaurer" le recharge.
+      Sur téléphone, "Sauvegarder" ouvre le menu de partage : choisissez
+      "Enregistrer dans Fichiers" (iPhone) ou Drive / Fichiers (Android).
+   -> Ouvrez toujours Solvent avec le même navigateur.
+
+4. Partager avec un proche
+   Envoyez-lui le lien de Solvent (ou le fichier Solvent.html pour un ordinateur). Ne partagez JAMAIS
+   vos fichiers de sauvegarde : ils contiennent vos données.
+   Chacun aura son propre budget, vide au départ, sur son propre ordinateur.
